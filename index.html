@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Lavantika 💛</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f8c8dc;
+  --cream: #fff6e5;
+  --green: #a7c7a0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background:
+    radial-gradient(circle at top left, #fff0c1, transparent 40%),
+    radial-gradient(circle at bottom right, #ffd6e8, transparent 45%),
+    linear-gradient(to bottom, #fffaf3, #fdecef);
+  font-family: 'Quicksand', sans-serif;
+  overflow: hidden;
+}
+
+/* FLOWERS */
+.flower {
+  position: absolute;
+  opacity: 0.25;
+  animation: float 12s infinite ease-in-out;
+}
+
+.sunflower {
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, #6b4f2c 30%, #ffcf4d 31%);
+  border-radius: 50%;
+}
+
+.lily {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #ffffff 40%, #f3d7e8 41%);
+  border-radius: 60% 40% 60% 40%;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(6deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* MAIN CARD */
+.card {
+  position: relative;
+  z-index: 10;
+  width: 90%;
+  max-width: 500px;
+  background: rgba(255,255,255,0.85);
+  margin: auto;
+  margin-top: 12vh;
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.3rem;
+  color: #ff6fae;
+}
+
+p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+/* BUTTONS */
+.buttons {
+  position: relative;
+  height: 100px;
+}
+
+button {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.1rem;
+  padding: 14px 32px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  transition: 0.2s ease;
+}
+
+#yes {
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff8fb1;
+  color: white;
+}
+
+#no {
+  left: 20%;
+  background: #ddd;
+  color: #666;
+}
+
+/* CAT */
+#cat {
+  display: none;
+  margin-top: 30px;
+  animation: pop 0.6s ease forwards;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.cat-face {
+  width: 140px;
+  height: 120px;
+  background: #ffe0b5;
+  border-radius: 60% 60% 55% 55%;
+  margin: auto;
+  position: relative;
+}
+
+.ear {
+  width: 40px;
+  height: 40px;
+  background: #ffe0b5;
+  position: absolute;
+  top: -20px;
+  transform: rotate(45deg);
+}
+
+.ear.left { left: 10px; }
+.ear.right { right: 10px; }
+
+.eye {
+  width: 10px;
+  height: 14px;
+  background: #333;
+  border-radius: 50%;
+  position: absolute;
+  top: 45px;
+}
+
+.eye.left { left: 45px; }
+.eye.right { right: 45px; }
+
+.blush {
+  width: 18px;
+  height: 10px;
+  background: pink;
+  border-radius: 50%;
+  position: absolute;
+  top: 65px;
+}
+
+.blush.left { left: 25px; }
+.blush.right { right: 25px; }
+
+.mouth {
+  width: 18px;
+  height: 10px;
+  border-bottom: 3px solid #444;
+  border-radius: 0 0 50px 50px;
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOWERS -->
+<div class="flower sunflower" style="top:10%; left:5%;"></div>
+<div class="flower sunflower" style="bottom:12%; right:8%; animation-delay:2s;"></div>
+<div class="flower lily" style="top:20%; right:15%; animation-delay:4s;"></div>
+<div class="flower lily" style="bottom:18%; left:10%; animation-delay:6s;"></div>
+
+<!-- CARD -->
+<div class="card">
+  <h1>Lavantika Mehra 💛</h1>
+  <p>Will you be my Valentine?</p>
+
+  <div class="buttons">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No</button>
+  </div>
+
+  <!-- CAT -->
+  <div id="cat">
+    <div class="cat-face">
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="blush left"></div>
+      <div class="blush right"></div>
+      <div class="mouth"></div>
+    </div>
+    <p style="margin-top:15px;">YAY!!! 💖🐱</p>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const cat = document.getElementById("cat");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 60 + 10;
+  const y = Math.random() * 60;
+  noBtn.style.left = x + "%";
+  noBtn.style.top = y + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+  cat.style.display = "block";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+});
+</script>
+
+</body>
+</html>
